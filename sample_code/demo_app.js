@@ -1,9 +1,12 @@
 // SAMPLE JavaScript file with intentional security and quality issues
 // Used for demo purposes by the Code Quality Analyzer
 
-// SECURITY: Hardcoded API credentials
-const API_KEY = "sk-prod-abc123xyz789secretkey";
-const DB_PASSWORD = "password123";
+// Load credentials from environment variables instead of hardcoding secrets.
+const { API_KEY, DB_PASSWORD } = require('../config/credentials');
+
+if (!API_KEY || !DB_PASSWORD) {
+    throw new Error('Missing API_KEY or DB_PASSWORD. Set them in .env or environment variables.');
+}
 
 // Using var everywhere (should be const/let)
 var userCount = 0;
